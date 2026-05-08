@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Young's Way | The System Isn't Coming. We Are.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --chicago-black: #0A0A0A;
+            --chicago-white: #F8F8F8;
+            --steel-gray: #4A4A4A;
+            --skyline-blue: #2B5A7E;
+            --reflective-silver: #C0C0C0;
+            --street-yellow: #FFD700;
+            --impact-red: #E63946;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--chicago-black);
+            color: var(--chicago-white);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            color: var(--chicago-white);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .logo-mark {
+            height: 40px;
+            width: auto;
+            display: block;
+            flex-shrink: 0;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--chicago-white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--street-yellow);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, #0A0A0A 0%, #1a1a1a 100%);
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://www.publicdomainpictures.net/pictures/20000/velka/chicago-skyline-at-night-1328738842KmM.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.18;
+            z-index: 1;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(45deg, transparent 40%, rgba(255, 215, 0, 0.03) 50%, transparent 60%),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255, 255, 255, 0.02) 2px, rgba(255, 255, 255, 0.02) 4px);
+            animation: scanline 8s linear infinite;
+            z-index: 2;
+        }
+
+        @keyframes scanline {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            z-index: 3;
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            line-height: 0.95;
+            letter-spacing: 4px;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, var(--chicago-white) 0%, var(--reflective-silver) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 300;
+            margin-bottom: 3rem;
+            color: var(--reflective-silver);
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            color: var(--street-yellow);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--reflective-silver);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.6s backwards;
+        }
+
+        .btn {
+            padding: 1.2rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--street-yellow);
+            color: var(--chicago-black);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--chicago-white);
+            border: 2px solid var(--chicago-white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--chicago-white);
+            color: var(--chicago-black);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Impact Transparency Section */
+        .transparency {
+            padding: 8rem 2rem;
+            background: var(--chicago-white);
+            color: var(--chicago-black);
+            position: relative;
+        }
+
+        .transparency::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--chicago-black), transparent);
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            text-align: center;
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--steel-gray);
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .tier-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .tier-card {
+            background: var(--chicago-black);
+            color: var(--chicago-white);
+            padding: 3rem 2rem;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tier-card:hover {
+            border-color: var(--street-yellow);
+            transform: translateY(-5px);
+        }
+
+        .tier-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--street-yellow);
+        }
+
+        .tier-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 5rem;
+            color: rgba(255, 215, 0, 0.2);
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            line-height: 1;
+        }
+
+        .tier-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .tier-description {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--reflective-silver);
+            margin-bottom: 1.5rem;
+        }
+
+        .tier-impact {
+            background: rgba(255, 215, 0, 0.1);
+            padding: 1rem;
+            border-left: 3px solid var(--street-yellow);
+            margin-top: 1.5rem;
+        }
+
+        .tier-impact strong {
+            color: var(--street-yellow);
+        }
+
+        .tier-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            opacity: 0.75;
+            filter: grayscale(30%);
+        }
+
+        /* Product Spotlight */
+        .products {
+            padding: 8rem 2rem;
+            background: linear-gradient(180deg, var(--chicago-black) 0%, #1a1a1a 100%);
+        }
+
+        .product-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.2);
+            border-color: var(--street-yellow);
+        }
+
+        .product-image {
+            width: 100%;
+            aspect-ratio: 1;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--street-yellow);
+            color: var(--chicago-black);
+            padding: 0.5rem 1rem;
+            font-weight: 800;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .product-info {
+            padding: 2rem;
+        }
+
+        .product-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .product-slogan {
+            font-size: 0.9rem;
+            color: var(--reflective-silver);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .product-price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--street-yellow);
+            margin-bottom: 1rem;
+        }
+
+        .product-math {
+            background: rgba(255, 215, 0, 0.1);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            border-left: 3px solid var(--street-yellow);
+        }
+
+        .product-math strong {
+            color: var(--street-yellow);
+        }
+
+        /* Email Capture */
+        .email-capture {
+            padding: 8rem 2rem;
+            background: var(--skyline-blue);
+            text-align: center;
+        }
+
+        .email-capture-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .email-form {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .email-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 1.2rem 1.5rem;
+            font-size: 1rem;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--chicago-black);
+        }
+
+        .email-input::placeholder {
+            color: var(--steel-gray);
+        }
+
+        /* Impact Tracker */
+        .impact-tracker {
+            padding: 8rem 2rem;
+            background: var(--chicago-white);
+            color: var(--chicago-black);
+        }
+
+        .tracker-grid {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .tracker-item {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--chicago-black);
+            color: var(--chicago-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tracker-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--street-yellow);
+        }
+
+        .tracker-count {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            color: var(--street-yellow);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .tracker-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--reflective-silver);
+        }
+
+        /* About/Story Section */
+        .story {
+            position: relative;
+            padding: 8rem 2rem;
+            background: var(--chicago-black);
+            overflow: hidden;
+        }
+
+        .story::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('assets/story-skyline-night.png') center center / cover no-repeat;
+            opacity: 0.16;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .story > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .story .section-title {
+            margin-bottom: 0.75rem;
+        }
+
+        .story-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .story-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            color: var(--reflective-silver);
+        }
+
+        .story-content strong {
+            color: var(--street-yellow);
+            font-weight: 600;
+        }
+
+        .manifesto {
+            background: rgba(255, 215, 0, 0.1);
+            border-left: 4px solid var(--street-yellow);
+            padding: 2rem;
+            margin: 3rem 0;
+            font-size: 1.3rem;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            color: var(--reflective-silver);
+            padding: 4rem 2rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            color: var(--chicago-white);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: var(--reflective-silver);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--street-yellow);
+        }
+
+        .footer-brand {
+            max-width: 1200px;
+            margin: 0 auto 2.5rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .footer-logo {
+            height: 52px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.35rem;
+                letter-spacing: 1px;
+                gap: 0.45rem;
+            }
+
+            .logo-mark {
+                height: 30px;
+            }
+
+            .footer-logo {
+                height: 40px;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .nav-links a {
+                font-size: 0.8rem;
+            }
+
+            .hero-stats {
+                gap: 1.5rem;
+            }
+
+            .email-form {
+                flex-direction: column;
+            }
+
+            .email-input {
+                min-width: 100%;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--chicago-black);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loading.active {
+            display: flex;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 215, 0, 0.3);
+            border-top-color: var(--street-yellow);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="assets/youngs-way-logo.png" alt="" class="logo-mark" onerror="this.style.display='none'" aria-hidden="true">
+                <span>YOUNG'S WAY</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#products">Shop</a></li>
+                <li><a href="#impact">Impact</a></li>
+                <li><a href="#story">Our Story</a></li>
+                <li><a href="#join">Join Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1>The System Isn't<br>Coming. We Are.</h1>
+            <p class="hero-subtitle">Premium leisurewear that funds a new Chicago. 50% of proceeds provide waterproof shelter for the homeless.</p>
+            
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" id="sleeping-bags">0</span>
+                    <span class="stat-label">Sleeping Bags Donated</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">50%</span>
+                    <span class="stat-label">Goes to Impact</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">$38.80</span>
+                    <span class="stat-label">Per Sleeping Bag</span>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="#products" class="btn btn-primary">Shop the First Drop</a>
+                <a href="#impact" class="btn btn-secondary">See the Impact</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transparency Section -->
+    <section class="transparency" id="impact">
+        <h2 class="section-title">Visibility is the Product</h2>
+        <p class="section-subtitle">Three tiers of transparent, community-driven action. No red tape. No 1% agendas. Just us taking care of us.</p>
+        
+        <div class="tier-container">
+            <div class="tier-card">
+                <span class="tier-number">01</span>
+                <img class="tier-image" src="https://kingstoncourier.co.uk/wp-content/uploads/sites/15/2019/11/sleeping-bags.jpg" alt="Sleeping bag donations for the homeless" onerror="this.style.display='none'">
+                <h3 class="tier-title">Immediate Shelter</h3>
+                <p class="tier-description">We don't just "raise awareness." We provide armor. Half of the proceeds from our apparel go directly to purchasing waterproof, branded sleeping bags for Chicago's homeless.</p>
+                <div class="tier-impact">
+                    <strong>The Math:</strong> 1 Hoodie = 1 Waterproof Sleeping Bag<br>
+                    Cost per bag: $38.80<br>
+                    Next distribution: Live updates on Instagram
+                </div>
+            </div>
+
+            <div class="tier-card">
+                <span class="tier-number">02</span>
+                <img class="tier-image" src="https://www.communitytransit.org/images/default-source/accessible-services/paratransit-van.jpg" alt="ADA-accessible community transit bus" onerror="this.style.display='none'">
+                <h3 class="tier-title">Community Mobility</h3>
+                <p class="tier-description">We're launching a tech-enabled, ADA-accessible bus to ensure our seniors and disabled neighbors get where they need to go, for free, with total transparency.</p>
+                <div class="tier-impact">
+                    <strong>The Vision:</strong> Live-streamed 360° "View from the Route"<br>
+                    Full transparency into every ride<br>
+                    Funded by community subscription
+                </div>
+            </div>
+
+            <div class="tier-card">
+                <span class="tier-number">03</span>
+                <h3 class="tier-title">Reclaiming the Block</h3>
+                <p class="tier-description">We are working toward purchasing and rehabbing abandoned multi-family homes, turning the "eyesores" of our city into tech-forward sanctuaries for displaced families.</p>
+                <div class="tier-impact">
+                    <strong>The Goal:</strong> Every hoodie sold is a brick in a future home<br>
+                    Long-term investment in Chicago's future<br>
+                    Community ownership model
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Spotlight -->
+    <section class="products" id="products">
+        <h2 class="section-title" style="color: var(--chicago-white);">Reflective by Design</h2>
+        <p class="section-subtitle" style="color: var(--reflective-silver);">Built for the Chicago grind. Designed to be seen—just like the people we serve.</p>
+        
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-badge">First Drop</span>
+                    <img src="/mnt/user-data/uploads/IMG_3980.jpg" alt="Seek and You Shall Find Hoodie">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">"Seek and You Shall Find" Hoodie</h3>
+                    <p class="product-slogan">Premium heavyweight fleece with reflective logo</p>
+                    <div class="product-price">$88</div>
+                    <div class="product-math">
+                        <strong>Where Your Money Goes:</strong><br>
+                        $44 → 1 Waterproof Sleeping Bag + Distribution<br>
+                        $44 → Production, Operations & Future Tiers
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="addToWaitlist('hoodie')">Join Waitlist</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-badge">First Drop</span>
+                    <img src="/mnt/user-data/uploads/IMG_3978.jpg" alt="Cut-off Hoodie">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Reflective Cut-off Hoodie</h3>
+                    <p class="product-slogan">High-visibility utility meets street style</p>
+                    <div class="product-price">$78</div>
+                    <div class="product-math">
+                        <strong>Where Your Money Goes:</strong><br>
+                        $39 → Immediate shelter impact<br>
+                        $39 → Quality materials & operations
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="addToWaitlist('cutoff')">Join Waitlist</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-badge">First Drop</span>
+                    <div style="color: var(--reflective-silver); padding: 2rem;">Joggers Image Coming Soon</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Performance Joggers</h3>
+                    <p class="product-slogan">Reflective details, built for movement</p>
+                    <div class="product-price">$68</div>
+                    <div class="product-math">
+                        <strong>Where Your Money Goes:</strong><br>
+                        $34 → Direct community impact<br>
+                        $34 → Premium fabrics & logistics
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="addToWaitlist('joggers')">Join Waitlist</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-badge">First Drop</span>
+                    <div style="color: var(--reflective-silver); padding: 2rem;">Flip Flops Image Coming Soon</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Branded Flip Flops</h3>
+                    <p class="product-slogan">Comfort for the block</p>
+                    <div class="product-price">$38</div>
+                    <div class="product-math">
+                        <strong>Where Your Money Goes:</strong><br>
+                        $19 → Tier 1 impact fund<br>
+                        $19 → Product & shipping
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="addToWaitlist('flipflops')">Join Waitlist</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Tracker -->
+    <section class="impact-tracker">
+        <h2 class="section-title">Real-Time Impact</h2>
+        <p class="section-subtitle">Every number tells a story. Every purchase changes a life.</p>
+        
+        <div class="tracker-grid">
+            <div class="tracker-item">
+                <span class="tracker-count" id="total-impact">$0</span>
+                <span class="tracker-label">Total Impact Generated</span>
+            </div>
+            <div class="tracker-item">
+                <span class="tracker-count" id="bags-distributed">0</span>
+                <span class="tracker-label">Sleeping Bags Distributed</span>
+            </div>
+            <div class="tracker-item">
+                <span class="tracker-count" id="waitlist-count">0</span>
+                <span class="tracker-label">Community Members</span>
+            </div>
+            <div class="tracker-item">
+                <span class="tracker-count">Feb 2026</span>
+                <span class="tracker-label">Next Distribution</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story" id="story">
+        <h2 class="section-title" style="color: var(--chicago-white);">If the System Won't Work For Us,<br>We'll Build One That Does</h2>
+        
+        <div class="story-content">
+            <p>There's a gap in the city of Chicago. It's the space between what the politicians promise and what actually happens on our street corners. We see the abandoned buildings, the lack of transit for our elders, and our neighbors sleeping in the cold. We were told to wait for the 1% to care. <strong>We decided not to wait.</strong></p>
+
+            <p>Young's Way is more than a clothing brand. It's a blueprint for a self-sustaining community.</p>
+
+            <p>We believe that clothes should be built for the reality of life—versatile enough to work out in, durable enough for the Chicago wind, and reflective so you're never lost in the dark. But the gear is just the beginning.</p>
+
+            <div class="manifesto">
+                "Seek and You Shall Find" — It's a reminder to never stop looking for a better way—financially, physically, and mentally. When you wear Young's Way, you aren't just a customer. You're a stakeholder in a new Chicago.
+            </div>
+
+            <p><strong>Our Mission:</strong> To empower the Chicago community through transparent, tiered social action—transforming every purchase into a direct investment in local shelter, mobility, and housing.</p>
+
+            <p>In a city as great as Chicago, the system shouldn't leave so many behind. We've been told to wait for the 1% or the government to fix our streets, our commutes, and our homes. But waiting isn't a strategy.</p>
+
+            <p>When you wear Young's Way, you aren't just wearing a brand; you're wearing a receipt of change. From waterproof sleeping bags to ADA-accessible transit and rehabilitated homes, we are building a new system. <strong>By the community, for the community.</strong></p>
+        </div>
+    </section>
+
+    <!-- Email Capture -->
+    <section class="email-capture" id="join">
+        <div class="email-capture-content">
+            <h2 class="section-title" style="color: var(--chicago-white);">Join the Movement</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; color: var(--chicago-white);">Be the first to know about drops, impact updates, and the community bus launch.</p>
+            
+            <form class="email-form" onsubmit="submitEmail(event)">
+                <input type="email" class="email-input" placeholder="Enter your email" required id="email-input">
+                <button type="submit" class="btn btn-primary">Get Updates</button>
+            </form>
+            
+            <p style="margin-top: 1rem; font-size: 0.9rem; color: rgba(255,255,255,0.7);">We respect your inbox. Impact updates only. Unsubscribe anytime.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-brand">
+            <img src="assets/youngs-way-logo.png" alt="Young's Way" class="footer-logo" onerror="this.style.display='none'">
+        </div>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="#products">Hoodies</a></li>
+                    <li><a href="#products">Joggers</a></li>
+                    <li><a href="#products">Accessories</a></li>
+                    <li><a href="#products">All Products</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Impact</h3>
+                <ul>
+                    <li><a href="#impact">Tier 1: Immediate Shelter</a></li>
+                    <li><a href="#impact">Tier 2: Community Bus</a></li>
+                    <li><a href="#impact">Tier 3: Housing Project</a></li>
+                    <li><a href="#impact">Impact Reports</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>About</h3>
+                <ul>
+                    <li><a href="#story">Our Story</a></li>
+                    <li><a href="#story">Mission Statement</a></li>
+                    <li><a href="#">Community Partners</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">YouTube (Bus 360)</a></li>
+                    <li><a href="#">TikTok</a></li>
+                    <li><a href="#">Twitter/X</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Young's Way. By the community, for the community. Chicago, IL.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">All proceeds benefit the Chicago community through transparent, tiered social action.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Animate counters
+        function animateCounter(id, target, duration = 2000) {
+            const element = document.getElementById(id);
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = Math.floor(target);
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+
+        // Initialize counters on scroll
+        let countersAnimated = false;
+        window.addEventListener('scroll', () => {
+            if (!countersAnimated && isElementInViewport(document.querySelector('.impact-tracker'))) {
+                animateCounter('total-impact', 0);
+                animateCounter('bags-distributed', 0);
+                animateCounter('waitlist-count', 247); // Example starting number
+                countersAnimated = true;
+            }
+        });
+
+        function isElementInViewport(el) {
+            const rect = el.getBoundingClientRect();
+            return (
+                rect.top >= 0 &&
+                rect.left >= 0 &&
+                rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+            );
+        }
+
+        // Email capture
+        function submitEmail(event) {
+            event.preventDefault();
+            const email = document.getElementById('email-input').value;
+            
+            // In production, this would connect to your email service (Mailchimp, ConvertKit, etc.)
+            alert(`Thank you for joining the movement! We'll keep ${email} updated on our impact and product launches.`);
+            
+            // Update waitlist counter
+            const counter = document.getElementById('waitlist-count');
+            const currentCount = parseInt(counter.textContent);
+            counter.textContent = currentCount + 1;
+            
+            document.getElementById('email-input').value = '';
+        }
+
+        // Add to waitlist
+        function addToWaitlist(product) {
+            // In production, this would connect to your inventory/waitlist system
+            alert(`You've been added to the waitlist for the ${product}! We'll email you when it's available.`);
+            
+            // Scroll to email capture
+            document.getElementById('join').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Page load animation
+        window.addEventListener('load', () => {
+            document.querySelector('.loading').classList.remove('active');
+        });
+    </script>
+</body>
+</html>
